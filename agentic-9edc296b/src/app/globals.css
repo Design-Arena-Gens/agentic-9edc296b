@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.6' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' fill='%23fff' filter='url(%23a)' opacity='.08'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+
+  .rain-layer {
+    pointer-events: none;
+  }
+
+  .rain-drop {
+    position: absolute;
+    top: -120%;
+    width: 2px;
+    height: 88px;
+    border-radius: 9999px;
+    --drop-scale: 1;
+    background: linear-gradient(
+      to bottom,
+      rgba(174, 205, 255, 0) 0%,
+      rgba(174, 205, 255, 0.8) 40%,
+      rgba(95, 142, 210, 0.7) 100%
+    );
+    animation: rainFall 4.8s linear infinite;
+  }
+
+  .animate-warmGlow {
+    animation: warmGlow 4.6s ease forwards;
+  }
+
+  .animate-shiver {
+    animation: shiver 0.85s ease-in-out infinite alternate;
+  }
+
+  .animate-motherEnter {
+    animation: motherEnter 6.4s ease-out forwards;
+    animation-delay: 2.6s;
+  }
+
+  .animate-softBlink {
+    animation: softBlink 3.8s ease-in-out infinite;
+  }
+}
+
+@keyframes rainFall {
+  0% {
+    transform: translateY(-140%) scale(var(--drop-scale)) rotate(-12deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(140%) scale(var(--drop-scale)) rotate(-12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes warmGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  40% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 0.6;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+}
+
+@keyframes shiver {
+  0% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+  100% {
+    transform: translateY(-2px) rotate(-3deg);
+  }
+}
+
+@keyframes motherEnter {
+  0% {
+    transform: translateX(220px) translateY(20px) scale(0.9);
+    opacity: 0;
+  }
+  38% {
+    opacity: 1;
+    transform: translateX(36px) translateY(0) scale(1.02);
+  }
+  54% {
+    transform: translateX(6px) translateY(0) scale(1);
+  }
+  70% {
+    transform: translateX(0) translateY(-4px) scale(1.02);
+  }
+  100% {
+    transform: translateX(0) translateY(0) scale(1);
+  }
+}
+
+@keyframes softBlink {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  40% {
+    opacity: 0.52;
+  }
+  60% {
+    opacity: 0.32;
+  }
+}
